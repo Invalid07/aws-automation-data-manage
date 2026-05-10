@@ -53,6 +53,76 @@ This project is a fully automated AWS-based analytics pipeline that:
 ```text
 <img width="1122" height="1402" alt="image" src="https://github.com/user-attachments/assets/edce2c09-2fa6-4e34-9d81-86354d76b7bb" />
 
+╔══════════════════════════════════════════════════════════════╗
+║              AWS DATA PROCESSING PIPELINE                   ║
+║         From File Upload to Business Insights               ║
+╚══════════════════════════════════════════════════════════════╝
+
+
+        ┌───────────────────────────────┐
+        │ 📂 Upload File From Device   │
+        └──────────────┬────────────────┘
+                       │
+                       ▼
+        ┌───────────────────────────────┐
+        │ ☁️  Amazon S3 Raw Bucket      │
+        │ Store uploaded raw dataset    │
+        └──────────────┬────────────────┘
+                       │
+                       ▼
+        ┌───────────────────────────────┐
+        │ 📏 File Size Check            │
+        │ Determine processing path     │
+        └──────────────┬────────────────┘
+                       │
+         ┌─────────────┴─────────────┐
+         │                           │
+         ▼                           ▼
+
+╔══════════════════════╗    ╔══════════════════════════════╗
+║      SMALL FILE      ║    ║          LARGE FILE         ║
+╠══════════════════════╣    ╠══════════════════════════════╣
+║ ⚡ AWS Lambda ETL    ║    ║ 🔍 AWS Glue Crawler         ║
+║ Fast lightweight     ║    ║ Scan & detect schema        ║
+║ transformation       ║    ╠══════════════════════════════╣
+║                      ║    ║ 📚 Glue Data Catalog        ║
+║                      ║    ║ Store metadata & schema     ║
+║                      ║    ╠══════════════════════════════╣
+║                      ║    ║ ⚙️ Glue Spark ETL           ║
+║                      ║    ║ Large-scale data processing ║
+╚════════════╤═════════╝    ╚══════════════╤═══════════════╝
+             │                              │
+             └──────────────┬───────────────┘
+                            │
+                            ▼
+
+        ┌───────────────────────────────┐
+        │ ☁️  Processed S3 Bucket       │
+        │ Cleaned & transformed data    │
+        └──────────────┬────────────────┘
+                       │
+                       ▼
+        ┌───────────────────────────────┐
+        │ 📊 Amazon QuickSight          │
+        │ Analytics & Visualization     │
+        └──────────────┬────────────────┘
+                       │
+                       ▼
+        ┌───────────────────────────────┐
+        │ 📈 Dashboard Visualization    │
+        │ Interactive business insights │
+        └───────────────────────────────┘
+
+╔══════════════════════════════════════════════════════════════╗
+║                         FEATURES                            ║
+╠══════════════════════════════════════════════════════════════╣
+║ ✔ Automated ETL Pipeline                                    ║
+║ ✔ Serverless Architecture                                   ║
+║ ✔ Scalable Big Data Processing                              ║
+║ ✔ AWS Native Analytics Workflow                             ║
+║ ✔ Real-Time Dashboard Integration                           ║
+╚══════════════════════════════════════════════════════════════╝
+
 ```
 
 ---
